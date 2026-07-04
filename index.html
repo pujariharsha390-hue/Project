@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Receipt Generator</title>
+    <link rel="stylesheet" href="style.css.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🧾 Digital Receipt Generator</h1>
+
+    <!-- Customer Details -->
+    <div class="customer-box">
+
+        <h2>Customer Details</h2>
+
+        <div class="row">
+
+            <div class="input-box">
+                <label>Customer Name</label>
+                <input type="text" id="customerName">
+            </div>
+
+            <div class="input-box">
+                <label>Phone Number</label>
+                <input type="text" id="phone">
+            </div>
+
+        </div>
+
+        <div class="row">
+
+            <div class="input-box">
+                <label>Date</label>
+                <input type="date" id="date">
+            </div>
+
+            <div class="input-box">
+                <label>Invoice Number</label>
+                <input type="text" id="invoice" readonly>
+            </div>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <!-- Products -->
+
+    <h2>Products</h2>
+
+    <table id="productTable">
+
+        <thead>
+
+            <tr>
+
+                <th>Product</th>
+
+                <th>Qty</th>
+
+                <th>Price (₹)</th>
+
+                <th>Total (₹)</th>
+
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="tableBody">
+
+            <tr>
+
+                <td>
+                    <input type="text"
+                           class="productName"
+                           placeholder="Product Name">
+                </td>
+
+                <td>
+                    <input type="number"
+                           class="qty"
+                           value="1"
+                           min="1">
+                </td>
+
+                <td>
+                    <input type="number"
+                           class="price"
+                           value="0"
+                           min="0">
+                </td>
+
+                <td class="rowTotal">0</td>
+
+                <td>
+
+                    <button class="deleteBtn">
+                        Delete
+                    </button>
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <br>
+
+    <button id="addItem">
+        ➕ Add Product
+    </button>
+
+    <hr>
+
+    <!-- Bill Summary -->
+
+    <div class="summary">
+
+        <h2>Bill Summary</h2>
+
+        <p>
+            Subtotal :
+            ₹ <span id="subtotal">0.00</span>
+        </p>
+
+        <p>
+            GST (18%) :
+            ₹ <span id="gst">0.00</span>
+        </p>
+
+        <p>
+
+            Discount
+
+            <div class="discount-box">
+
+                <input
+                    type="number"
+                    id="discount"
+                    value="0"
+                    min="0"
+                    max="100">
+
+                <span>%</span>
+
+            </div>
+
+        </p>
+
+        <h2>
+
+            Grand Total :
+            ₹ <span id="grandTotal">0.00</span>
+
+        </h2>
+
+    </div>
+
+    <hr>
+
+    <!-- Payment -->
+
+    <h2>Payment Method</h2>
+
+    <select id="payment">
+
+        <option>Cash</option>
+
+        <option>UPI</option>
+
+        <option>Card</option>
+
+    </select>
+
+    <hr>
+
+    <!-- Buttons -->
+
+    <div class="buttons">
+
+        <button id="generateBtn">
+            Generate Receipt
+        </button>
+
+        <button id="printBtn">
+            Print Receipt
+        </button>
+
+        <button id="clearBtn">
+            Clear
+        </button>
+
+    </div>
+
+    <hr>
+
+    <!-- Receipt -->
+
+    <div id="receipt">
+
+        <h2>Receipt Preview</h2>
+
+        <div id="receiptContent">
+
+            <p style="text-align:center;">
+                Click "Generate Receipt"
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
